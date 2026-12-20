@@ -236,15 +236,26 @@ pub fn encrypt_block_reduced_with_schedule(
     x
 }
 
-/// [`encrypt_block_reduced`] işleminin tersi.
-pub fn decrypt_block_reduced(cipher: Block, key: &Key, rounds: usize) -> Block {
+/// [`encrypt_block_reduced`] işleminin tersi; anahtar programı önceden verilir.
+///
+/// Aynı anahtarla birden çok indirgenmiş blok çözerken [`expand_key`] sonucunu
+/// yeniden kullanmak anahtar programı genişletmesini önler.
+pub fn decrypt_block_reduced_with_schedule(
+    cipher: Block,
+    schedule: &KeySchedule,
+    rounds: usize,
+) -> Block {
     assert!(rounds <= ROUNDS, "rounds en fazla ROUNDS olabilir");
-    let schedule = expand_key(key);
     let mut x = cipher;
     for rk in schedule.round_keys.iter().take(rounds).rev() {
         x = inverse_round(x, rk);
     }
     xor_block(x, schedule.pre)
+}
+
+/// [`encrypt_block_reduced`] işleminin tersi.
+pub fn decrypt_block_reduced(cipher: Block, key: &Key, rounds: usize) -> Block {
+    decrypt_block_reduced_with_schedule(cipher, &expand_key(key), rounds)
 }
 
 /// 16 baytlık küçük-endian kodlamayı bloğa çevirir.
