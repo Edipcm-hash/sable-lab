@@ -33,8 +33,8 @@ The full definition is in [DESIGN.en.md](DESIGN.en.md) §4.1.
 | CASCADA model ↔ Python reference | same at 0,1,2,4,8 rounds |
 | `cargo clippy --all-targets -- -D warnings`, `cargo fmt --check` | clean |
 
-The old KAT file `lab/vectors/sl128_v0.1.txt` is preserved in the archive; the v0.2
-reference does not verify it (different RC). The new file `lab/vectors/sl128_v0.2.txt`
+The old KAT file `vectors/sl128_v0.1.txt` is preserved in the archive; the v0.2
+reference does not verify it (different RC). The new file `vectors/sl128_v0.2.txt`
 and the default Python reference use this new file.
 
 ## 1. Statistical health (`sl128 survey`, `rounds`)

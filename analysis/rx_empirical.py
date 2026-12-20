@@ -9,7 +9,7 @@ Rastgele bir şifre için bu dağılım 128-bit uzayda düzgün olmalıdır; bel
 tepe noktası RX ayırt edicisine işaret eder. Bu bir keşif taramasıdır; bulgu
 yoksa "bu örneklemde sinyal yok" denir, güvenlik kanıtı değildir.
 
-    python lab/analysis/rx_empirical.py
+    python analysis/rx_empirical.py
 """
 from __future__ import annotations
 

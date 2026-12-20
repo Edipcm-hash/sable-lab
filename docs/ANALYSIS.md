@@ -12,13 +12,13 @@
 
 - **Sürüm:** SL-128 v0.1
 - **Ölçüm tarihi:** 2026-12-19
-- **Referans uygulama:** `lab/sl128` (Rust), bağımsız doğrulama: `lab/reference/sl128_ref.py`
+- **Referans uygulama:** `sl128` (Rust), bağımsız doğrulama: `reference/sl128_ref.py`
 - **Ayrıntılı tasarım:** [DESIGN.md](DESIGN.md)
 
 ## 1. Ne ölçüldü, nasıl tekrarlanır?
 
 ```powershell
-cd lab\sl128
+cd sl128
 cargo test --offline
 cargo run --release --offline -- avalanche
 cargo run --release --offline -- rounds
@@ -142,7 +142,7 @@ Ayrıntılı plan [RESEARCH_PLAN.md](RESEARCH_PLAN.md) dosyasındadır. Öncelik
 
 Kaynaklar ve sentez: [LITERATURE.md](LITERATURE.md), ayrıntılı notlar
 [research/](research/). Bu bölümdeki yeni sayılar, aksi belirtilmedikçe Rust release
-ikilisi (`sl128 survey`) veya `lab/analysis/` altındaki Python betikleriyle üretildi.
+ikilisi (`sl128 survey`) veya `analysis/` altındaki Python betikleriyle üretildi.
 
 ### 7.1 Çok örnekli çığ ve 128×128 bit etki matrisi
 
@@ -163,7 +163,7 @@ düzeyinde. Bunlar yalnızca **sağlık kontrolü**; kriptografik güvenlik kan�
 
 ### 7.2 F'nin diferansiyel yapısı, çakışmaları ve dönme davranışı
 
-`python lab/analysis/f_probe.py --samples 6000` (örnek anahtarın ilk tur anahtarları
+`python analysis/f_probe.py --samples 6000` (örnek anahtarın ilk tur anahtarları
 `k0=ba939539`, `k1=9b63beb7`; 6000 örnek/bit farkı):
 
 | Girdi XOR farkı Δx | En olası çıktı farkı ΔF | Ampirik p | İkinci en iyi p |
@@ -194,8 +194,8 @@ düzeyinde. Bunlar yalnızca **sağlık kontrolü**; kriptografik güvenlik kan�
 
 ### 7.3 CASCADA ile otomatik XOR-diferansiyel iz araması
 
-Kurulum: `lab/tools/CASCADA` (MIT; klon, `lab/tools/` ignored), Python 3.12 venv,
-`z3` çözücüsü. Model `lab/analysis/cascada_sl128.py`; Rust/Python referansıyla 0, 1,
+Kurulum: `tools/CASCADA` (MIT; klon, `tools/` ignored), Python 3.12 venv,
+`z3` çözücüsü. Model `analysis/cascada_sl128.py`; Rust/Python referansıyla 0, 1,
 2, 4, 8 turda aynı sonucu verdi. Sabit anahtar modeli: pre-beyazlatma + ilk r tur;
 anahtar sabit (tek-anahtar diferansiyel modeli).
 
@@ -216,7 +216,7 @@ değerlerdir**. "Ağırlık 7" izinin ampirik olasılığı ≈2^-7 yine de doğ
 Yeni sürümde başlık/çıktı "bulunan karakteristik" olarak düzeltildi; optimal
 olduğu iddia edilmiyor.
 
-2-tur ağırlık-7 karakteristiğinin ampirik doğrulaması (`lab/analysis/verify_trail.py`):
+2-tur ağırlık-7 karakteristiğinin ampirik doğrulaması (`analysis/verify_trail.py`):
 
 | Anahtar | Örnek | Eşleşme | p |
 |---|---:|---:|---:|
@@ -243,7 +243,7 @@ ve 3-tur adayı bu anahtar için doğrulanamamıştır.
   warnings` temiz; `cargo fmt --check` temiz.
 - Bağımsız Python referansı: **9/9 KAT** vektörü doğrulandı.
 - CASCADA modeli sabit değerlerde referansla 0,1,2,4,8 turda aynı.
-- Yeni analiz betikleri: `sl128 survey`, `lab/analysis/f_probe.py`,
+- Yeni analiz betikleri: `sl128 survey`, `analysis/f_probe.py`,
   `verify_trail.py`, `rx_empirical.py`, `cascada_sl128.py`, `cascada_targeted.py`.
 
 ### 7.5 Sınırlar ve sonraki adımlar
@@ -264,7 +264,7 @@ bir kısmını kapatır. Yine hiçbiri tam-şifre güvenlik iddiası değildir.
 
 ### 8.1 Ampirik doğrusal korelasyon taraması
 
-Betik: `python lab/analysis/linear_probe.py` (numpy). Tek-bit giriş maskeleri ×
+Betik: `python analysis/linear_probe.py` (numpy). Tek-bit giriş maskeleri ×
 tek-bit çıkış maskeleri için
 `corr(a,b) = E[(-1)^{<a,x> ⊕ <b,f(x)>}]` örneklem korelasyonu ölçülür. Rastgele bir
 fonksiyon için beklenen en büyük |corr| (test edilen hücre sayısı düzenlendiğinde)
@@ -299,7 +299,7 @@ tek izi optimize eder, linear hull toplamını vermez. Ayrıntı ve özel model 
 
 ### 8.2 Ampirik integral/denge taraması
 
-Araç: `cargo run --release --offline --example integral_probe` (`lab/sl128/examples/`).
+Araç: `cargo run --release --offline --example integral_probe` (`sl128/examples/`).
 Bir kelimenin alt/üst 16 bitinin tamamı (2^16 = 65536 girdi) veya alt 20 bitinin
 tamamı (2^20 = 1.048.576 girdi) değiştirilir; 1..=10 tur sonrası çıktı kelimelerinin
 XOR toplamı alınır. Sabit kalan bir kelimenin XOR'u önemsizce sıfırdır; bu yüzden
@@ -324,7 +324,7 @@ gitmez. Yeni literatür: [integral-algebraic.md](research/integral-algebraic.md)
 
 ### 8.3 Anahtar programı: tersinirlik, sabitler ve ilk ilgili-anahtar taraması
 
-Betik: `python lab/analysis/key_schedule_probe.py`.
+Betik: `python analysis/key_schedule_probe.py`.
 
 - **Tersinirlik:** `key_mix_pass`'in açık tersi uygulandı; 2000 rastgele 256-bit
   durum ve rastgele tur sabiti için **2000/2000** geri dönüş. Gerekçe: F, güncellenen
@@ -366,7 +366,7 @@ Betik: `python lab/analysis/key_schedule_probe.py`.
 ### 8.5 3-turlu CASCADA adayının ampirik sınaması
 
 Araç: `cargo run --release --offline --example trail_verify -- <örnek_sayısı>`
-(`lab/sl128/examples/trail_verify.rs`; sabit `KEY_HEX` örnek anahtarı, 3 tur,
+(`sl128/examples/trail_verify.rs`; sabit `KEY_HEX` örnek anahtarı, 3 tur,
 ön-beyazlatma; son beyazlatma farkı değiştirmediği için aynı Δ). Test edilen aday:
 `Δin=(80000000,0,0,0) → Δout=(0,80000000,004007c0,02040204)`.
 

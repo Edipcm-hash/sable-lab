@@ -2,7 +2,7 @@
 
 > [Türkçe](advanced-attacks.md) | **English**
 
-**Scope.** This note is based on the SL-128 v0.1 definition in `lab/docs/DESIGN.md` and on the accessible literature; some ePrint PDFs could not be opened. It is not a security proof.
+**Scope.** This note is based on the SL-128 v0.1 definition in `docs/DESIGN.md` and on the accessible literature; some ePrint PDFs could not be opened. It is not a security proof.
 
 ## 1. Summary
 

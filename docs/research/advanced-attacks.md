@@ -2,7 +2,7 @@
 
 > **Türkçe** | [English](advanced-attacks.en.md)
 
-**Kapsam.** Bu not, `lab/docs/DESIGN.md`'deki SL-128 v0.1 tanımına ve erişilebilen literatüre dayanır; bazı ePrint PDF'leri açılamadı. Güvenlik kanıtı değildir.
+**Kapsam.** Bu not, `docs/DESIGN.md`'deki SL-128 v0.1 tanımına ve erişilebilen literatüre dayanır; bazı ePrint PDF'leri açılamadı. Güvenlik kanıtı değildir.
 
 ## 1. Özet
 

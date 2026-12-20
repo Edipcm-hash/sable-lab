@@ -33,8 +33,8 @@ Tam tanım [DESIGN.md](DESIGN.md) §4.1'dedir.
 | CASCADA modeli ↔ Python referansı | 0,1,2,4,8 turda aynı |
 | `cargo clippy --all-targets -- -D warnings`, `cargo fmt --check` | temiz |
 
-Eski KAT dosyası `lab/vectors/sl128_v0.1.txt` arşivde korunur; v0.2 referansı onu
-doğrulamaz (farklı RC). Yeni dosya `lab/vectors/sl128_v0.2.txt` ve varsayılan Python
+Eski KAT dosyası `vectors/sl128_v0.1.txt` arşivde korunur; v0.2 referansı onu
+doğrulamaz (farklı RC). Yeni dosya `vectors/sl128_v0.2.txt` ve varsayılan Python
 referansı bu yeni dosyayı kullanır.
 
 ## 1. İstatistiksel sağlık (`sl128 survey`, `rounds`)

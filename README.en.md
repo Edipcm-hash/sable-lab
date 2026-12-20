@@ -2,13 +2,17 @@
 
 > [Türkçe](README.md) | **English**
 
+> **Version:** Sable Lab vB-0.1 Beta (Mordecai) — independent research repository.
+> [Release notes](RELEASE_NOTES_vB-0.1-beta.en.md). Sable main project:
+> [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
+
 > **NOT FOR PRODUCTION — RESEARCH / EDUCATION / EXPERIMENT.**
-> The designs, code, and vectors in this folder **make no cryptographic security claim**.
+> The designs, code, and vectors in this repository **make no cryptographic security claim**.
 > We are studying a newly designed primitive; without independent cryptanalysis it
 > cannot be called "secure". Do not encrypt your real data with this code.
 >
 > Production **Sable** (standard primitives: X25519 + ML-KEM-768, AES-256-GCM)
-> is independent of this folder; it does not import or use this code, and does not
+> is independent of this repository; it does not import or use this code, and does not
 > rely on any result found here.
 
 ## Purpose
@@ -50,7 +54,6 @@ v0.1 measurements are a historical record.
 ## Files
 
 ```text
-lab/
 ├── README.md                       this file
 ├── docs/
 │   ├── DESIGN.md                   full SL-128 v0.2 specification and rationale
@@ -74,13 +77,13 @@ lab/
     └── sl128_v0.1.txt              archived vectors (old RC; not compatible with v0.2)
 ```
 
-`lab/tools/` (CASCADA, ArxPy clones, Python 3.12 venv) is not tracked by git;
-installation instructions are in `lab/analysis/README.md`.
+`tools/` (CASCADA, ArxPy clones, Python 3.12 venv) is not tracked by git;
+installation instructions are in `analysis/README.md`.
 
 ## Running
 
 ```powershell
-cd lab\sl128
+cd sl128
 
 cargo test --offline                    # 14 Rust tests (including the v0.2 RC uniqueness test)
 cargo run --release --offline -- kat    # print KAT vectors
@@ -93,19 +96,19 @@ cargo run --release --offline -- selftest
 
 python ..\reference\sl128_ref.py        # verify the 9 vectors with the independent Python reference
 
-# Python experiments (from the repository root; full list in lab/analysis/README.md)
-python lab\analysis\f_probe.py --samples 6000
-python lab\analysis\verify_trail.py
-python lab\analysis\rx_empirical.py
-python lab\analysis\key_schedule_probe.py
-python lab\analysis\linear_probe.py        # requires numpy
+# Python experiments (from the repository root; full list in analysis/README.md)
+python analysis\f_probe.py --samples 6000
+python analysis\verify_trail.py
+python analysis\rx_empirical.py
+python analysis\key_schedule_probe.py
+python analysis\linear_probe.py        # requires numpy
 ```
 
 In this development environment, Rust targets `x86_64-pc-windows-gnu` and uses
 `rust-lld` as the linker via `.cargo/config.toml` in the root directory. Because the
 SL-128 crate uses no external crates, it needs neither `dlltool` nor a network.
 (Build notes for production Sable on this machine are in the root
-[README](../README.md).)
+[Sable repository README](https://github.com/Edipcm-hash/sable/blob/main/README.md).)
 
 ## Results (summary)
 

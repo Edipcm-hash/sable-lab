@@ -32,7 +32,7 @@
 | 19 | Reprodüksiyon | **PASS** | `python scripts/check_reproducible.py --offline` varsayılan ortamda exit 0; iki build de `01d5ba8ab2bd259578e447f7f6b0b5377d8c8de0d7914e462e5083aa822b5ae4`, **1.370.624 bayt** |
 | 20 | GitHub releases | **PASS (v0.9 henüz yayınlanmadı — sınır)** | API'de **8** release (v0.1.0-alpha.1…v0.8.0-alpha.1); başlıklar `Sable vX (Karakter) — ALPHA (unaudited)`, gövdeler yerel TR release notes ile birebir. v0.9 release'i henüz yok |
 | 21 | Dil/bağlantılar (rapor öncesi) | **PASS** | 80 `.md` = **40 tam çift**, 80/80 switcher doğru; 520 göreli bağlantıda 4 eksik yalnız TR+EN v0.9 rapor bağlantıları |
-| 22 | Bu rapor eklendikten sonra bağlantılar | **FAIL (düşük-orta, yayın öncesi)** | 81 `.md`, 40 tam çift + 1 karşılıksız TR raporu; 520 göreli bağlantı, kalan 2 eksik: `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `lab/docs/research/independent-verification-v0.9.en.md` (§5.4) |
+| 22 | Bu rapor eklendikten sonra bağlantılar | **FAIL (düşük-orta, yayın öncesi)** | 81 `.md`, 40 tam çift + 1 karşılıksız TR raporu; 520 göreli bağlantı, kalan 2 eksik: `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `docs/research/independent-verification-v0.9.en.md` (§5.4) |
 
 **Genel:** `verify --json` ve `identity --json` alanları doğru, JSON geçerli/kaçış güvenli ve yalnız başarıda yazılıyor; insan çıktısı değişmemiş. Verify fuzz hedefi dâhil beş hedef derleniyor. Bubbles adlandırması, sürüm/lock/SBOM, sayaçlar, GitHub release'leri ve replikasyon doğru. Kritik veya orta-yüksek kod hatası bulmadım. Kalan işler: EN v0.9 raporu ve düşük önemli test kapsamı netleştirmeleri.
 
@@ -100,7 +100,7 @@ Belge sayaçları: 35 Windows / 36 Unix, 11 birim, 115 ACVP, 14 lab, 139/140 SBO
 
 ### 5.4 Bağlantılar
 
-İnceleme başında 80 `.md` = **40 tam çift**, 80/80 switcher doğru; 520 göreli bağlantıda 4 eksik vardı: `RELEASE_NOTES_v0.9.0-alpha.1.md:79,122` → TR rapor ve `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → EN rapor. Bu TR raporu oluşturulunca TR hedefleri çözüldü. **Son durum: 81 `.md`, 40 tam çift + 1 karşılıksız TR raporu, 520 göreli bağlantı, 2 eksik** — `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` içindeki `lab/docs/research/independent-verification-v0.9.en.md` yok. EN karşılık (dil değiştiricisiyle) eklenmeli, ardından bu TR rapora İngilizce switcher konmalıdır (**82 `.md` / 41 çift**). Yanlış dile giden gerçek bağlantı yoktur; otomatik taramada kalan adaylar sürüm notlarındaki kasıtlı iki dilli bağlantı listeleridir.
+İnceleme başında 80 `.md` = **40 tam çift**, 80/80 switcher doğru; 520 göreli bağlantıda 4 eksik vardı: `RELEASE_NOTES_v0.9.0-alpha.1.md:79,122` → TR rapor ve `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → EN rapor. Bu TR raporu oluşturulunca TR hedefleri çözüldü. **Son durum: 81 `.md`, 40 tam çift + 1 karşılıksız TR raporu, 520 göreli bağlantı, 2 eksik** — `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` içindeki `docs/research/independent-verification-v0.9.en.md` yok. EN karşılık (dil değiştiricisiyle) eklenmeli, ardından bu TR rapora İngilizce switcher konmalıdır (**82 `.md` / 41 çift**). Yanlış dile giden gerçek bağlantı yoktur; otomatik taramada kalan adaylar sürüm notlarındaki kasıtlı iki dilli bağlantı listeleridir.
 
 ## 6. Reprodüksiyon
 
@@ -116,7 +116,7 @@ reproducibility check OK: two release builds are byte-identical
 
 ## 7. Bulgular (önem sırasıyla)
 
-1. **[Düşük-orta — yayın öncesi] EN v0.9 doğrulama raporu eksik.** `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `lab/docs/research/independent-verification-v0.9.en.md` kırık; son durum 81 `.md`, 40 tam çift + 1 karşılıksız TR raporu, 520 göreli bağlantı, 2 eksik. EN rapor switcher'la eklenmeli, sonra TR rapora EN switcher konmalı (82 `.md`/41 çift).
+1. **[Düşük-orta — yayın öncesi] EN v0.9 doğrulama raporu eksik.** `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `docs/research/independent-verification-v0.9.en.md` kırık; son durum 81 `.md`, 40 tam çift + 1 karşılıksız TR raporu, 520 göreli bağlantı, 2 eksik. EN rapor switcher'la eklenmeli, sonra TR rapora EN switcher konmalı (82 `.md`/41 çift).
 2. **[Düşük — test kapsamı] `--json` hata yolları ve signer alan yokluğu doğrudan test edilmiyor.** Başarı JSON'ları alan/format düzeyinde iyi sınanıyor; ancak `verify --json` yanlış `--from`/unsigned/tampered/kesik dosya ve `identity --json` geçersiz veya eksik dosya hâlinde stdout'un boş kaldığı assert edilmiyor. Signer JSON testi `recipient_id_hex`'in yazılmadığını da kontrol etmiyor. Kod incelemesi doğru davranışı gösteriyor (§2.1-2.2); bu sözleşmeler için test eklenmesi önerilir.
 3. **[Düşük — bakım riski] JSON elle birleştiriliyor.** Şu anki tüm string alanları hex veya sabit literal olduğu için kaçış güvenli; ancak yeni bir serbest string alan eklenirse elle `println!` birleştirme kırılganlık yaratır. Ortak/küçük bir JSON yazım yardımcısı veya serde kullanımı (runtime bağımlılığı maliyetiyle) gelecekte düşünülebilir.
 

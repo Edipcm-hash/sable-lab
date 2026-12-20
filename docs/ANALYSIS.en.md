@@ -13,13 +13,13 @@
 
 - **Version:** SL-128 v0.1
 - **Measurement date:** 2026-12-19
-- **Reference implementation:** `lab/sl128` (Rust), independent verification: `lab/reference/sl128_ref.py`
+- **Reference implementation:** `sl128` (Rust), independent verification: `reference/sl128_ref.py`
 - **Detailed design:** [DESIGN.en.md](DESIGN.en.md)
 
 ## 1. What was measured, and how is it reproduced?
 
 ```powershell
-cd lab\sl128
+cd sl128
 cargo test --offline
 cargo run --release --offline -- avalanche
 cargo run --release --offline -- rounds
@@ -144,7 +144,7 @@ The detailed plan is in [RESEARCH_PLAN.en.md](RESEARCH_PLAN.en.md). Priority ord
 Sources and synthesis: [LITERATURE.en.md](LITERATURE.en.md), detailed notes
 [research/](research/). Unless stated otherwise, the new numbers in this section were
 produced by the Rust release binary (`sl128 survey`) or by the Python scripts under
-`lab/analysis/`.
+`analysis/`.
 
 ### 7.1 Multi-sample avalanche and the 128×128 bit influence matrix
 
@@ -166,7 +166,7 @@ not a cryptographic security proof.
 
 ### 7.2 Differential structure of F, collisions, and rotation behavior
 
-`python lab/analysis/f_probe.py --samples 6000` (first-round keys of the sample key
+`python analysis/f_probe.py --samples 6000` (first-round keys of the sample key
 `k0=ba939539`, `k1=9b63beb7`; 6000 samples per bit difference):
 
 | Input XOR difference Δx | Most likely output difference ΔF | Empirical p | Second-best p |
@@ -198,8 +198,8 @@ not a cryptographic security proof.
 
 ### 7.3 Automated XOR-differential trail search with CASCADA
 
-Setup: `lab/tools/CASCADA` (MIT; clone, `lab/tools/` ignored), Python 3.12 venv,
-`z3` solver. The model is `lab/analysis/cascada_sl128.py`; it agreed with the Rust/Python
+Setup: `tools/CASCADA` (MIT; clone, `tools/` ignored), Python 3.12 venv,
+`z3` solver. The model is `analysis/cascada_sl128.py`; it agreed with the Rust/Python
 reference at 0, 1, 2, 4, 8 rounds. Fixed-key model: pre-whitening + first r rounds;
 key fixed (single-key differential model).
 
@@ -220,7 +220,7 @@ above are **candidate values not shown to be optimal**. The empirical probabilit
 "weight 7" trail was nevertheless verified as ≈2^-7. In the new version, the heading/output
 was corrected to "found characteristic"; optimality is not claimed.
 
-Empirical verification of the 2-round weight-7 characteristic (`lab/analysis/verify_trail.py`):
+Empirical verification of the 2-round weight-7 characteristic (`analysis/verify_trail.py`):
 
 | Key | Samples | Matches | p |
 |---|---:|---:|---:|
@@ -248,7 +248,7 @@ key.
   warnings` clean; `cargo fmt --check` clean.
 - Independent Python reference: **9/9 KAT** vectors verified.
 - CASCADA model agrees with the reference at 0,1,2,4,8 rounds for the fixed values.
-- New analysis scripts: `sl128 survey`, `lab/analysis/f_probe.py`,
+- New analysis scripts: `sl128 survey`, `analysis/f_probe.py`,
   `verify_trail.py`, `rx_empirical.py`, `cascada_sl128.py`, `cascada_targeted.py`.
 
 ### 7.5 Limitations and next steps
@@ -269,7 +269,7 @@ questions left open in §7. Again, none of them is a full-cipher security claim.
 
 ### 8.1 Empirical linear correlation scan
 
-Script: `python lab/analysis/linear_probe.py` (numpy). For single-bit input masks ×
+Script: `python analysis/linear_probe.py` (numpy). For single-bit input masks ×
 single-bit output masks, the sample correlation
 `corr(a,b) = E[(-1)^{<a,x> ⊕ <b,f(x)>}]` is measured. For a random
 function, the expected largest |corr| (with the number of tested cells accounted for)
@@ -305,7 +305,7 @@ Details and a custom model proposal:
 
 ### 8.2 Empirical integral/balance scan
 
-Tool: `cargo run --release --offline --example integral_probe` (`lab/sl128/examples/`).
+Tool: `cargo run --release --offline --example integral_probe` (`sl128/examples/`).
 All of the lower/upper 16 bits of one word (2^16 = 65536 inputs) or all of the lower 20
 bits (2^20 = 1.048.576 inputs) are varied; the XOR sum of the output words after 1..=10
 rounds is taken. A word that stays constant trivially has an XOR of zero; therefore words
@@ -330,7 +330,7 @@ literature: [integral-algebraic.en.md](research/integral-algebraic.en.md) (if an
 
 ### 8.3 Key schedule: invertibility, constants, and the first related-key scan
 
-Script: `python lab/analysis/key_schedule_probe.py`.
+Script: `python analysis/key_schedule_probe.py`.
 
 - **Invertibility:** The explicit inverse of `key_mix_pass` was applied; for 2000 random
   256-bit states and a random round constant, **2000/2000** returned successfully. Rationale:
@@ -372,7 +372,7 @@ Script: `python lab/analysis/key_schedule_probe.py`.
 ### 8.5 Empirical test of the 3-round CASCADA candidate
 
 Tool: `cargo run --release --offline --example trail_verify -- <örnek_sayısı>`
-(`lab/sl128/examples/trail_verify.rs`; fixed `KEY_HEX` sample key, 3 rounds,
+(`sl128/examples/trail_verify.rs`; fixed `KEY_HEX` sample key, 3 rounds,
 pre-whitening; post-whitening does not change the difference, so the same Δ). Candidate
 tested: `Δin=(80000000,0,0,0) → Δout=(0,80000000,004007c0,02040204)`.
 

@@ -32,7 +32,7 @@
 | 19 | Reproduction | **PASS** | `python scripts/check_reproducible.py --offline` exits 0 in the default environment; both builds `01d5ba8ab2bd259578e447f7f6b0b5377d8c8de0d7914e462e5083aa822b5ae4`, **1,370,624 bytes** |
 | 20 | GitHub releases | **PASS (v0.9 not yet published — limitation)** | The API has **8** releases (v0.1.0-alpha.1…v0.8.0-alpha.1); the titles are `Sable vX (Character) — ALPHA (unaudited)`, and the bodies are identical to the local TR release notes. The v0.9 release does not exist yet |
 | 21 | Language/links (before report) | **PASS** | 80 `.md` = **40 complete pairs**, 80/80 switches correct; of 520 relative links, 4 missing, only the TR+EN v0.9 report links |
-| 22 | Links after this report is added | **FAIL (low–medium, pre-release)** | 81 `.md`, 40 complete pairs + 1 unpaired TR report; 520 relative links, 2 remaining missing: `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `lab/docs/research/independent-verification-v0.9.en.md` (§5.4) |
+| 22 | Links after this report is added | **FAIL (low–medium, pre-release)** | 81 `.md`, 40 complete pairs + 1 unpaired TR report; 520 relative links, 2 remaining missing: `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `docs/research/independent-verification-v0.9.en.md` (§5.4) |
 
 **Overall:** The `verify --json` and `identity --json` fields are correct, the JSON is valid/escape-safe and is written only on success; the human output is unchanged. Five targets compile, including the verify fuzz target. The Bubbles naming, version/lock/SBOM, counters, GitHub releases, and replication are correct. I found no critical or medium-high-severity code defect. Remaining work: the EN v0.9 report and low-severity test-coverage clarifications.
 
@@ -100,7 +100,7 @@ Document counters: 35 Windows / 36 Unix, 11 unit, 115 ACVP, 14 lab, 139/140 SBOM
 
 ### 5.4 Links
 
-At the start of the review: 80 `.md` = **40 complete pairs**, 80/80 switches correct; of 520 relative links, 4 were missing: `RELEASE_NOTES_v0.9.0-alpha.1.md:79,122` → TR report and `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → EN report. When this TR report was created, the TR targets resolved. **Final state: 81 `.md`, 40 complete pairs + 1 unpaired TR report, 520 relative links, 2 missing** — the `lab/docs/research/independent-verification-v0.9.en.md` target in `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` does not exist. The EN counterpart (with a language switch) should be added, and then an English switcher should be put in this TR report (**82 `.md` / 41 pairs**). There is no actual wrong-language link; the remaining candidates in the automated scan are the intentional bilingual link lists in the release notes.
+At the start of the review: 80 `.md` = **40 complete pairs**, 80/80 switches correct; of 520 relative links, 4 were missing: `RELEASE_NOTES_v0.9.0-alpha.1.md:79,122` → TR report and `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → EN report. When this TR report was created, the TR targets resolved. **Final state: 81 `.md`, 40 complete pairs + 1 unpaired TR report, 520 relative links, 2 missing** — the `docs/research/independent-verification-v0.9.en.md` target in `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` does not exist. The EN counterpart (with a language switch) should be added, and then an English switcher should be put in this TR report (**82 `.md` / 41 pairs**). There is no actual wrong-language link; the remaining candidates in the automated scan are the intentional bilingual link lists in the release notes.
 
 ## 6. Reproduction
 
@@ -116,7 +116,7 @@ Both builds are byte-identical. The hash differs from v0.8 (`01d5ba…`, 1,370,6
 
 ## 7. Findings (in order of severity)
 
-1. **[Low–medium — pre-release] Missing EN v0.9 verification report.** `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `lab/docs/research/independent-verification-v0.9.en.md` is broken; final state is 81 `.md`, 40 complete pairs + 1 unpaired TR report, 520 relative links, 2 missing. The EN report should be added with a switcher, then an EN switcher should be placed in the TR report (82 `.md`/41 pairs).
+1. **[Low–medium — pre-release] Missing EN v0.9 verification report.** `RELEASE_NOTES_v0.9.0-alpha.1.en.md:78,122` → `docs/research/independent-verification-v0.9.en.md` is broken; final state is 81 `.md`, 40 complete pairs + 1 unpaired TR report, 520 relative links, 2 missing. The EN report should be added with a switcher, then an EN switcher should be placed in the TR report (82 `.md`/41 pairs).
 2. **[Low — test coverage] `--json` error paths and the absence of the signer field are not directly tested.** The success JSONs are well tested at field/format level; however, for `verify --json` wrong `--from`/unsigned/tampered/truncated file, and for `identity --json` invalid or missing file, it is not asserted that stdout stays empty. The signer JSON test also does not check that `recipient_id_hex` is not written. Code review shows the correct behavior (§2.1-2.2); tests are recommended for these contracts.
 3. **[Low — maintenance risk] JSON is hand-concatenated.** All current string fields are hex or constant literals, so escaping is safe; however, adding a new free-form string field would make manual `println!` concatenation fragile. A shared/small JSON writing helper or use of serde (at the cost of a runtime dependency) could be considered in the future.
 

@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """SL-128 v0.2: sabit girdi farkı için CASCADA ile bir XOR-diferansiyel iz bulma.
 
-Kullanım (lab/tools/.venv Python'u ile):
-    python lab/analysis/cascada_targeted.py --rounds 2 --input-diff "80000000,00000000,00000000,00000000"
+Kullanım (tools/.venv Python'u ile):
+    python analysis/cascada_targeted.py --rounds 2 --input-diff "80000000,00000000,00000000,00000000"
 
 Girdi farkı dört 32-bit kelime (x0,x1,x2,x3), her biri tam 8 hex hanedir.
 Sabit anahtar modeli kullanılır (aynı anahtar, anahtar farkı yok).

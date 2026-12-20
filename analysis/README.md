@@ -2,22 +2,22 @@
 
 > **Türkçe** | [English](README.en.md)
 
-Bu dizin, `lab/sl128` Rust referansına ek olarak yapılan Python deneylerini içerir.
+Bu dizin, `sl128` Rust referansına ek olarak yapılan Python deneylerini içerir.
 Hepsi **araştırma amaçlıdır**; hiçbiri güvenlik kanıtı değildir. SL-128 üretim dışıdır.
-Betikler güncel SL-128 **v0.2** referansını (`lab/reference/sl128_ref.py`) kullanır.
+Betikler güncel SL-128 **v0.2** referansını (`reference/sl128_ref.py`) kullanır.
 v0.1 sayıları tarihseldir ve v0.2'ye taşınmaz; v0.2 ölçümleri
-`lab/docs/ANALYSIS_v0.2.md`'dedir.
+`docs/ANALYSIS_v0.2.md`'dedir.
 
 ## Standart kütüphaneyle çalışanlar
 
 Kök dizinden, Python 3.12+ ile (bu makinede sistem Python 3.14):
 
 ```powershell
-python lab\analysis\f_probe.py --samples 6000     # F diferansiyel + çakışma + dönme
-python lab\analysis\verify_trail.py                # 2-tur, ağırlık tahmini 7 adayının doğrulaması
-python lab\analysis\rx_empirical.py                # ampirik RX taraması (α=0, 1–3 tur)
-python lab\analysis\key_schedule_probe.py          # RC tekrarı, tersinirlik, ilgili-anahtar
-python lab\analysis\linear_probe.py                # numpy gerekir; doğrusal korelasyon
+python analysis\f_probe.py --samples 6000     # F diferansiyel + çakışma + dönme
+python analysis\verify_trail.py                # 2-tur, ağırlık tahmini 7 adayının doğrulaması
+python analysis\rx_empirical.py                # ampirik RX taraması (α=0, 1–3 tur)
+python analysis\key_schedule_probe.py          # RC tekrarı, tersinirlik, ilgili-anahtar
+python analysis\linear_probe.py                # numpy gerekir; doğrusal korelasyon
 ```
 
 `verify_trail.py` çıktısında v0.2 örnek anahtarı için 100.000 örnekte 705 eşleşme
@@ -33,32 +33,32 @@ yapısal korelasyon vardır (saldırı değil). `numpy` kurulu değilse:
 İntegral deneyi Rust örneğidir (release önerilir):
 
 ```powershell
-cd lab\sl128
+cd sl128
 cargo run --release --offline --example integral_probe
 ```
 
 16-bit alt/üst yarılar ve 20-bit alt kısımlarla 1..=10 tur denenir; sabit olmayan
 dengeli çıktı kelimeleri yalnızca 4 tura kadar bulunur, 5+ turda yoktur
-(ayrıntı: lab/docs/ANALYSIS.md §8.2).
+(ayrıntı: docs/ANALYSIS.md §8.2).
 
 ## CASCADA ile otomatik SMT aramaları
 
-CASCADA (MIT) harici bir araçtır; depo içine kopyalanmaz. `lab/tools/` git tarafından
+CASCADA (MIT) harici bir araçtır; depo içine kopyalanmaz. `tools/` git tarafından
 izlenmez. Bu makinede kurulum:
 
 ```powershell
 # 1) CASCADA klonu (ArxPy'nin yerine geçen araç)
-git clone --depth 1 https://github.com/ranea/CASCADA.git lab\tools\CASCADA
+git clone --depth 1 https://github.com/ranea/CASCADA.git tools\CASCADA
 
 # 2) Python 3.12 venv (CASCADA sınıf-property kullanımı Python 3.14 ile uyumsuz)
 python -m pip install uv
 python -m uv python install 3.12
-python -m uv venv --python 3.12 lab\tools\.venv
-python -m uv pip install --python lab\tools\.venv\Scripts\python.exe `
+python -m uv venv --python 3.12 tools\.venv
+python -m uv pip install --python tools\.venv\Scripts\python.exe `
     cython sympy bidict cffi wurlitzer pysmt z3-solver numpy
 
 # 3) Her çağrıdan önce
-$env:PYTHONPATH = "C:\Users\Administrator\Desktop\DigEngine\lab\tools\CASCADA"
+$env:PYTHONPATH = "C:\Users\Administrator\Desktop\DigEngine\tools\CASCADA"
 $env:PYTHONWARNINGS = "ignore"
 $env:PYTHONIOENCODING = "utf-8"
 ```
@@ -74,18 +74,18 @@ Notlar:
 
 ```powershell
 # Modelin Python referansıyla aynı olduğunu doğrula + 1 tur optimal arama (hızlı)
-lab\tools\.venv\Scripts\python.exe lab\analysis\cascada_sl128.py --initial-rounds 1 --final-rounds 1
+tools\.venv\Scripts\python.exe analysis\cascada_sl128.py --initial-rounds 1 --final-rounds 1
 
 # Sabit girdi farkı için 2 tur ağırlık araması (~1–5 s)
-lab\tools\.venv\Scripts\python.exe lab\analysis\cascada_targeted.py `
+tools\.venv\Scripts\python.exe analysis\cascada_targeted.py `
     --rounds 2 --input-diff "80000000,00000000,00000000,00000000" --max-weight 40
 
 # x1'de MSB farkı (bu makinede ~246 s sürdü)
-lab\tools\.venv\Scripts\python.exe lab\analysis\cascada_targeted.py `
+tools\.venv\Scripts\python.exe analysis\cascada_targeted.py `
     --rounds 2 --input-diff "00000000,80000000,00000000,00000000" --max-weight 40
 
 # RX denemesi (1 tur ağırlık araması 300 s'de tamamlanmadı)
-lab\tools\.venv\Scripts\python.exe lab\analysis\cascada_rx_probe.py --initial-rounds 1 --final-rounds 1
+tools\.venv\Scripts\python.exe analysis\cascada_rx_probe.py --initial-rounds 1 --final-rounds 1
 ```
 
 `cascada_sl128.py` sabit anahtar modeli (tek-anahtar diferansiyeli) kullanır: sabit
@@ -115,6 +115,6 @@ sandığımız" kelimelere fark ekleyebiliyordu, bu hata düzeltildi.)
   adayıdır; v0.2'de 3-tur araması yeniden yapılmadı.
 - v0.1'de 1 tur RX SMT araması 300 s'de tamamlanmadı; v0.2'de yeniden yapılmadı. Doğrusal SMT için `LinearMask`'in
   sabit eklemeli `BvAdd_{·,c}` kısmi modeli CASCADA'da yok; ampirik `linear_probe.py`
-  kullanıldı (ayrıntı: `lab/docs/research/linear-cryptanalysis.md`).
-- CASCADA/ArxPy/venv `lab/tools/` altındadır ve `.gitignore` ile dışlanır; depo
+  kullanıldı (ayrıntı: `docs/research/linear-cryptanalysis.md`).
+- CASCADA/ArxPy/venv `tools/` altındadır ve `.gitignore` ile dışlanır; depo
   çalışması için bu araçlar gerekmez. Yalnızca `sl128` Rust crate'i bağımsız çalışır.

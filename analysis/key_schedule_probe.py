@@ -3,7 +3,7 @@
 """SL-128 v0.2 anahtar programı ve ilk ilgili-anahtar/dönme denemeleri.
 
 Araştırma amaçlıdır; güvenlik iddiası yoktur. Çalıştırma:
-    python lab/analysis/key_schedule_probe.py
+    python analysis/key_schedule_probe.py
 """
 from __future__ import annotations
 

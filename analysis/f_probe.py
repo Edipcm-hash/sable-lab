@@ -3,7 +3,7 @@
 """SL-128 F fonksiyonu: diferansiyel tarama, çakışma (non-bijectivity) ve RX gözlemi.
 
 Araştırma amaçlıdır; güvenlik iddiası yoktur. Çalıştırma:
-    python lab/analysis/f_probe.py
+    python analysis/f_probe.py
 """
 from __future__ import annotations
 
@@ -131,7 +131,7 @@ def main() -> None:
                 ref.mix_f(x, a, b), rot
             )
         print(f"  r={rot:2d}: {hits}/{trials} eşleşme (rastgele 32-bit tabanı ~{trials / 2**32:.2e})")
-    print("\nAyrıntılı RX literatürü: lab/docs/research/advanced-attacks.md ve docs/LITERATURE.md.")
+    print("\nAyrıntılı RX literatürü: docs/research/advanced-attacks.md ve docs/LITERATURE.md.")
 
 
 if __name__ == "__main__":

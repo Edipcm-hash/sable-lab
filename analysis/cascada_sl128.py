@@ -5,8 +5,8 @@
 Bu betik, sabit bir anahtar için (tek-anahtar modeli) indirgenmiş turlu
 şifrelemenin en iyi XOR-diferansiyel karakteristiklerini SMT ile arar.
 CASCADA harici bir araçtır (https://github.com/ranea/CASCADA); bu betiği
-çalıştırmak için lab/tools/CASCADA klonu ve uygun Python ortamı gerekir.
-Ayrıntı: lab/analysis/README.md.
+çalıştırmak için tools/CASCADA klonu ve uygun Python ortamı gerekir.
+Ayrıntı: analysis/README.md.
 
 UYARI: Bu bir araştırma aracıdır; bulgular güvenlik iddiası değildir.
 """

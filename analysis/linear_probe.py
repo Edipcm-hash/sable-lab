@@ -9,7 +9,7 @@ belirgin ve örneklem büyüdükçe kaybolmayan korelasyonlar doğrusal ayırt e
 adayıdır. Bu tarama güvenlik kanıtı değildir ve yalnızca tek-bit maskeleri kapsar.
 
 Gereksinim: numpy. Çalıştırma:
-    python lab/analysis/linear_probe.py
+    python analysis/linear_probe.py
 """
 from __future__ import annotations
 

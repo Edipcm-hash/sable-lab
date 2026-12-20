@@ -2,13 +2,17 @@
 
 > **Türkçe** | [English](README.en.md)
 
+> **Sürüm:** Sable Lab vB-0.1 Beta (Mordecai) — bağımsız araştırma deposu.
+> [Sürüm notları](RELEASE_NOTES_vB-0.1-beta.md). Ana Sable projesi:
+> [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
+
 > **ÜRETİM DIŞI — ARAŞTIRMA / EĞİTİM / DENEY.**
-> Bu klasördeki tasarım, kod ve vektörler **kriptografik güvenlik iddiası taşımaz**.
+> Bu depodaki tasarım, kod ve vektörler **kriptografik güvenlik iddiası taşımaz**.
 > Yeni tasarlanmış bir primitifi inceliyoruz; bağımsız kriptanaliz görmeden "güvenli"
 > denemez. Gerçek verilerinizi bu kodla şifrelemeyin.
 >
 > Üretimdeki **Sable** (standart primitifler: X25519 + ML-KEM-768, AES-256-GCM)
-> bu klasörden bağımsızdır; bu kodu içe aktarmaz, kullanmaz ve buradaki hiçbir
+> bu depodan bağımsızdır; bu kodu içe aktarmaz, kullanmaz ve buradaki hiçbir
 > sonuca dayanmaz.
 
 ## Amaç
@@ -48,7 +52,6 @@ aşamasında; hiçbir güvenlik güvencesi yok. v0.1 ölçümleri tarihsel kayı
 ## Dosyalar
 
 ```text
-lab/
 ├── README.md                       bu dosya
 ├── docs/
 │   ├── DESIGN.md                   SL-128 v0.2 tam spesifikasyonu ve gerekçeler
@@ -72,13 +75,13 @@ lab/
     └── sl128_v0.1.txt              arşiv vektörleri (eski RC; v0.2 ile uyumlu değil)
 ```
 
-`lab/tools/` (CASCADA, ArxPy klonları, Python 3.12 venv) git tarafından izlenmez;
-kurulum `lab/analysis/README.md` dosyasındadır.
+`tools/` (CASCADA, ArxPy klonları, Python 3.12 venv) git tarafından izlenmez;
+kurulum `analysis/README.md` dosyasındadır.
 
 ## Çalıştırma
 
 ```powershell
-cd lab\sl128
+cd sl128
 
 cargo test --offline                    # 14 Rust testi (v0.2 RC tekrarsızlık testi dahil)
 cargo run --release --offline -- kat    # KAT vektörlerini yazdır
@@ -91,18 +94,18 @@ cargo run --release --offline -- selftest
 
 python ..\reference\sl128_ref.py        # 9 vektörü bağımsız Python referansıyla doğrula
 
-# Python deneyleri (kök dizinden; tam liste lab/analysis/README.md)
-python lab\analysis\f_probe.py --samples 6000
-python lab\analysis\verify_trail.py
-python lab\analysis\rx_empirical.py
-python lab\analysis\key_schedule_probe.py
-python lab\analysis\linear_probe.py        # numpy gerekir
+# Python deneyleri (kök dizinden; tam liste analysis/README.md)
+python analysis\f_probe.py --samples 6000
+python analysis\verify_trail.py
+python analysis\rx_empirical.py
+python analysis\key_schedule_probe.py
+python analysis\linear_probe.py        # numpy gerekir
 ```
 
 Bu geliştirme ortamında Rust `x86_64-pc-windows-gnu` hedefli ve linker olarak
 kök dizindeki `.cargo/config.toml` üzerinden `rust-lld` kullanılıyor. SL-128 crate'i
 harici crate kullanmadığından `dlltool`/ağ gerekmez. (Üretim Sable'ın bu makinedeki
-derleme notları kök [README](../README.tr.md) dosyasındadır.)
+derleme notları [Sable deposundaki README](https://github.com/Edipcm-hash/sable/blob/main/README.tr.md) dosyasındadır.)
 
 ## Sonuçlar (özet)
 
