@@ -420,3 +420,17 @@ fn byte_codecs_roundtrip_and_use_little_endian_words() {
     );
     assert_eq!(key_to_bytes(&key), key_bytes);
 }
+
+#[test]
+fn key_schedule_is_deterministic_and_has_round_keys() {
+    let key_bytes: [u8; KEY_BYTES] = [
+        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee,
+        0xff, 0x0f, 0x1e, 0x2d, 0x3c, 0x4b, 0x5a, 0x69, 0x78, 0x87, 0x96, 0xa5, 0xb4, 0xc3, 0xd2,
+        0xe1, 0xf0,
+    ];
+    let key = key_from_bytes(&key_bytes);
+    let first = expand_key(&key);
+    let second = expand_key(&key);
+    assert_eq!(first, second);
+    assert_eq!(first.round_keys.len(), ROUNDS);
+}
