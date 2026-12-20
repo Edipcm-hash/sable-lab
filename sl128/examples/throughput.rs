@@ -6,7 +6,10 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use sl128::{block_from_bytes, decrypt_block, encrypt_block, key_from_bytes, BLOCK_BYTES};
+use sl128::{
+    block_from_bytes, decrypt_block, decrypt_block_with_schedule, encrypt_block,
+    encrypt_block_with_schedule, expand_key, key_from_bytes, BLOCK_BYTES,
+};
 
 fn main() {
     let blocks: u64 = std::env::args()
@@ -44,11 +47,41 @@ fn main() {
     let decrypt_seconds = start.elapsed().as_secs_f64();
     black_box(accumulator);
 
+    let schedule = expand_key(&key);
+    let mut accumulator = 0u64;
+    let start = Instant::now();
+    for i in 0..blocks {
+        let mut input = base_block;
+        input[0] ^= i as u32;
+        let output = encrypt_block_with_schedule(black_box(input), &schedule);
+        accumulator ^= u64::from(output[0]);
+    }
+    let encrypt_scheduled_seconds = start.elapsed().as_secs_f64();
+    black_box(accumulator);
+
+    let cipher_base = encrypt_block_with_schedule(base_block, &schedule);
+    let mut accumulator = 0u64;
+    let start = Instant::now();
+    for i in 0..blocks {
+        let mut cipher = cipher_base;
+        cipher[0] ^= i as u32;
+        let output = decrypt_block_with_schedule(black_box(cipher), &schedule);
+        accumulator ^= u64::from(output[0]);
+    }
+    let decrypt_scheduled_seconds = start.elapsed().as_secs_f64();
+    black_box(accumulator);
+
     let bytes = blocks as f64 * BLOCK_BYTES as f64;
     let mib = bytes / (1024.0 * 1024.0);
+    println!("SL-128 v0.2 | {blocks} blocks");
     println!(
-        "SL-128 v0.2 | {blocks} blocks | encrypt {:.2} MiB/s | decrypt {:.2} MiB/s | includes key schedule per call",
+        "  one-shot (key schedule per call): encrypt {:.2} MiB/s | decrypt {:.2} MiB/s",
         mib / encrypt_seconds,
         mib / decrypt_seconds
+    );
+    println!(
+        "  precomputed schedule: encrypt {:.2} MiB/s | decrypt {:.2} MiB/s",
+        mib / encrypt_scheduled_seconds,
+        mib / decrypt_scheduled_seconds
     );
 }

@@ -2,8 +2,8 @@
 
 > [Türkçe](README.md) | **English**
 
-> **Version:** Sable Lab vB-0.2 Beta (Rigby) — independent research repository.
-> [Release notes](RELEASE_NOTES_vB-0.2-beta.en.md). Sable main project:
+> **Version:** Sable Lab vB-0.3 Beta (Darwin Watterson) — independent research repository.
+> [Release notes](RELEASE_NOTES_vB-0.3-beta.en.md). Sable main project:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **NOT FOR PRODUCTION — RESEARCH / EDUCATION / EXPERIMENT.**
@@ -92,7 +92,7 @@ cargo run --release --offline -- avalanche
 cargo run --release --offline -- survey  # multi-sample avalanche + bit influence matrix
 cargo run --release --offline --example integral_probe  # integral/balance scan
 cargo run --release --offline --example trail_verify    # v0.1 3-round candidate (historical)
-cargo run --release --offline --example throughput -- 1000000  # block throughput (includes key schedule)
+cargo run --release --offline --example throughput -- 1000000  # block throughput (one-shot + precomputed schedule)
 cargo run --release --offline -- rounds
 cargo run --release --offline -- selftest
 

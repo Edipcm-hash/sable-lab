@@ -8,9 +8,9 @@ use sl128::analysis::{
     hamming_distance, mix_f_avalanche,
 };
 use sl128::{
-    block_from_bytes, block_to_bytes, decrypt_block, decrypt_block_reduced, encrypt_block,
-    encrypt_block_reduced, expand_key, key_from_bytes, key_to_bytes, mix_f, BLOCK_BYTES, KEY_BYTES,
-    ROUNDS,
+    block_from_bytes, block_to_bytes, decrypt_block, decrypt_block_reduced,
+    decrypt_block_with_schedule, encrypt_block, encrypt_block_reduced, expand_key, key_from_bytes,
+    key_to_bytes, mix_f, BLOCK_BYTES, KEY_BYTES, ROUNDS,
 };
 
 struct SplitMix64 {
@@ -135,6 +135,12 @@ fn known_answer_vectors_match() {
             decrypt_block(ct, &key),
             pt,
             "KAT {} çözme uyuşmuyor",
+            case.name
+        );
+        assert_eq!(
+            decrypt_block_with_schedule(ct, &expand_key(&key)),
+            pt,
+            "KAT {} planlı çözme uyuşmuyor",
             case.name
         );
         // Determinizm: aynı girdi aynı çıktı.

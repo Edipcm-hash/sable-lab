@@ -2,8 +2,8 @@
 
 > **Türkçe** | [English](README.en.md)
 
-> **Sürüm:** Sable Lab vB-0.2 Beta (Rigby) — bağımsız araştırma deposu.
-> [Sürüm notları](RELEASE_NOTES_vB-0.2-beta.md). Ana Sable projesi:
+> **Sürüm:** Sable Lab vB-0.3 Beta (Darwin Watterson) — bağımsız araştırma deposu.
+> [Sürüm notları](RELEASE_NOTES_vB-0.3-beta.md). Ana Sable projesi:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **ÜRETİM DIŞI — ARAŞTIRMA / EĞİTİM / DENEY.**
@@ -90,7 +90,7 @@ cargo run --release --offline -- avalanche
 cargo run --release --offline -- survey  # çok örnekli çığ + bit etki matrisi
 cargo run --release --offline --example integral_probe  # integral/denge taraması
 cargo run --release --offline --example trail_verify    # v0.1 3-tur adayı (tarihsel)
-cargo run --release --offline --example throughput -- 1000000  # blok throughput (anahtar programı dahil)
+cargo run --release --offline --example throughput -- 1000000  # blok throughput (one-shot + önceden hesaplanan plan)
 cargo run --release --offline -- rounds
 cargo run --release --offline -- selftest
 

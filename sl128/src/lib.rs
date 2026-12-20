@@ -195,14 +195,21 @@ pub fn encrypt_block(block: Block, key: &Key) -> Block {
     encrypt_block_with_schedule(block, &expand_key(key))
 }
 
-/// Tam şifre çözme. `decrypt_block(encrypt_block(x, k), k) == x`.
-pub fn decrypt_block(cipher: Block, key: &Key) -> Block {
-    let schedule = expand_key(key);
+/// Tam şifre çözme, verilen anahtar programıyla.
+///
+/// Aynı anahtarla birden çok blok çözerken [`expand_key`] sonucunu yeniden
+/// kullanmak anahtar programı genişletmesini önler.
+pub fn decrypt_block_with_schedule(cipher: Block, schedule: &KeySchedule) -> Block {
     let mut x = xor_block(cipher, schedule.post);
     for rk in schedule.round_keys.iter().rev() {
         x = inverse_round(x, rk);
     }
     xor_block(x, schedule.pre)
+}
+
+/// Tam şifre çözme. `decrypt_block(encrypt_block(x, k), k) == x`.
+pub fn decrypt_block(cipher: Block, key: &Key) -> Block {
+    decrypt_block_with_schedule(cipher, &expand_key(key))
 }
 
 /// İndirgenmiş tur sayısıyla ileri yönlü değerlendirme: ön-beyazlatma + ilk
