@@ -1,0 +1,15 @@
+# Sable Lab Sürüm Notları
+
+> **Türkçe** | [English](README.en.md)
+
+Tüm Sable Lab sürüm notları bu klasördedir. Yeni sürümler aynı düzende eklenir;
+sürüm notlarının kök dizinde tutulmaması depoları sade tutar.
+
+| Sürüm | Takma ad | Notlar |
+|---|---|---|
+| vB-0.4 Beta | Benson | [TR](RELEASE_NOTES_vB-0.4-beta.md) · [EN](RELEASE_NOTES_vB-0.4-beta.en.md) |
+| vB-0.3 Beta | Darwin Watterson | [TR](RELEASE_NOTES_vB-0.3-beta.md) · [EN](RELEASE_NOTES_vB-0.3-beta.en.md) |
+| vB-0.2 Beta | Rigby | [TR](RELEASE_NOTES_vB-0.2-beta.md) · [EN](RELEASE_NOTES_vB-0.2-beta.en.md) |
+| vB-0.1 Beta | Mordecai | [TR](RELEASE_NOTES_vB-0.1-beta.md) · [EN](RELEASE_NOTES_vB-0.1-beta.en.md) |
+
+Geri dön: [README.md](../README.md) · [Sable ana projesi](https://github.com/Edipcm-hash/sable)

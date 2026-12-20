@@ -39,7 +39,7 @@ hiçbir kodu veya sonucu kullanmaz.
 
 ## 4. Kaynaklar
 
-- [README.md](README.md) / [README.en.md](README.en.md)
-- [sl128/](sl128/) — SL-128 v0.2 Rust referansı
-- [docs/ANALYSIS_v0.2.md](docs/ANALYSIS_v0.2.md) / [docs/ANALYSIS_v0.2.en.md](docs/ANALYSIS_v0.2.en.md)
+- [README.md](../README.md) / [README.en.md](../README.en.md)
+- [sl128/](../sl128/) — SL-128 v0.2 Rust referansı
+- [docs/ANALYSIS_v0.2.md](../docs/ANALYSIS_v0.2.md) / [docs/ANALYSIS_v0.2.en.md](../docs/ANALYSIS_v0.2.en.md)
 - [Sable ana projesi](https://github.com/Edipcm-hash/sable)

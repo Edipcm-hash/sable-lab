@@ -42,7 +42,7 @@ the Sable library and CLI do not use any code or result from it.
 
 ## 4. References
 
-- [README.en.md](README.en.md) / [README.md](README.md)
-- [sl128/](sl128/) — SL-128 v0.2 Rust reference
-- [docs/ANALYSIS_v0.2.en.md](docs/ANALYSIS_v0.2.en.md) / [docs/ANALYSIS_v0.2.md](docs/ANALYSIS_v0.2.md)
+- [README.en.md](../README.en.md) / [README.md](../README.md)
+- [sl128/](../sl128/) — SL-128 v0.2 Rust reference
+- [docs/ANALYSIS_v0.2.en.md](../docs/ANALYSIS_v0.2.en.md) / [docs/ANALYSIS_v0.2.md](../docs/ANALYSIS_v0.2.md)
 - [Sable main project](https://github.com/Edipcm-hash/sable)

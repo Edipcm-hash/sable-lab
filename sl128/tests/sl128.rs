@@ -9,8 +9,8 @@ use sl128::analysis::{
 };
 use sl128::{
     block_from_bytes, block_to_bytes, decrypt_block, decrypt_block_reduced,
-    decrypt_block_with_schedule, encrypt_block, encrypt_block_reduced, expand_key, key_from_bytes,
-    key_to_bytes, mix_f, BLOCK_BYTES, KEY_BYTES, ROUNDS,
+    decrypt_block_with_schedule, encrypt_block, encrypt_block_reduced, encrypt_block_with_schedule,
+    expand_key, key_from_bytes, key_to_bytes, mix_f, BLOCK_BYTES, KEY_BYTES, ROUNDS,
 };
 
 struct SplitMix64 {
@@ -332,4 +332,30 @@ fn mix_f_known_value_and_basic_sensitivity() {
     assert_ne!(value, mix_f(0x0123_4567 ^ 1, 0x89ab_cdef, 0x0fed_cba9));
     assert_ne!(value, mix_f(0x0123_4567, 0x89ab_cdef ^ 1, 0x0fed_cba9));
     assert_ne!(value, mix_f(0x0123_4567, 0x89ab_cdef, 0x0fed_cba9 ^ 1));
+}
+
+#[test]
+fn scheduled_api_matches_one_shot_across_random_blocks() {
+    let mut rng = SplitMix64::new(0x5261_7431_0a04_b001);
+    let mut key_bytes = [0u8; KEY_BYTES];
+    rng.fill(&mut key_bytes);
+    let key = key_from_bytes(&key_bytes);
+    let schedule = expand_key(&key);
+    let mut block_bytes = [0u8; BLOCK_BYTES];
+    for i in 0..256 {
+        rng.fill(&mut block_bytes);
+        let pt = block_from_bytes(&block_bytes);
+        let ct = encrypt_block(pt, &key);
+        assert_eq!(
+            encrypt_block_with_schedule(pt, &schedule),
+            ct,
+            "şifreleme {i}"
+        );
+        assert_eq!(
+            decrypt_block_with_schedule(ct, &schedule),
+            pt,
+            "planlı çözme {i}"
+        );
+        assert_eq!(decrypt_block(ct, &key), pt, "tek-atışlık çözme {i}");
+    }
 }

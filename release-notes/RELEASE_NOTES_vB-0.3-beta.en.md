@@ -48,8 +48,8 @@ becomes **0.2.1** (a compatible API addition).
 
 ## 5. References
 
-- [README.en.md](README.en.md) / [README.md](README.md)
-- [sl128/src/lib.rs](sl128/src/lib.rs)
-- [sl128/examples/throughput.rs](sl128/examples/throughput.rs)
-- [docs/ANALYSIS_v0.2.en.md](docs/ANALYSIS_v0.2.en.md) / [docs/ANALYSIS_v0.2.md](docs/ANALYSIS_v0.2.md)
+- [README.en.md](../README.en.md) / [README.md](../README.md)
+- [sl128/src/lib.rs](../sl128/src/lib.rs)
+- [sl128/examples/throughput.rs](../sl128/examples/throughput.rs)
+- [docs/ANALYSIS_v0.2.en.md](../docs/ANALYSIS_v0.2.en.md) / [docs/ANALYSIS_v0.2.md](../docs/ANALYSIS_v0.2.md)
 - [Sable main project vB-0.3 Beta](https://github.com/Edipcm-hash/sable/releases/tag/vB-0.3-beta)
