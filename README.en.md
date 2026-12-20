@@ -2,8 +2,8 @@
 
 > [Türkçe](README.md) | **English**
 
-> **Version:** Sable Lab vB-0.5 Beta (Courage) — independent research repository.
-> [Release notes](release-notes/RELEASE_NOTES_vB-0.5-beta.en.md). Sable main project:
+> **Version:** Sable Lab vB-0.6 Beta (Bloo) — independent research repository.
+> [Release notes](release-notes/RELEASE_NOTES_vB-0.6-beta.en.md). Sable main project:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **NOT FOR PRODUCTION — RESEARCH / EDUCATION / EXPERIMENT.**
@@ -86,7 +86,7 @@ installation instructions are in `analysis/README.md`.
 ```powershell
 cd sl128
 
-cargo test --offline                    # 16 Rust tests (including the scheduled-decrypt regressions)
+cargo test --offline                    # 17 Rust tests (including scheduled-decrypt regressions and the round limit)
 cargo run --release --offline -- kat    # print KAT vectors
 cargo run --release --offline -- avalanche
 cargo run --release --offline -- survey  # multi-sample avalanche + bit influence matrix
@@ -131,7 +131,7 @@ do not carry over to v0.2.
 - Integral: non-constant balanced words only in rounds 1–4; none in rounds 5–10.
 - RX (rounds 1–3) and related-key rotation (rounds 1–2) scans: no signal.
 - `key_mix_pass` invertibility 2000/2000; **68/68 RC unique, none zero, RC(4)≠RC(39)**.
-- KAT: new `sl128_v0.2.txt` 9/9 (Rust and independent Python); Rust lab tests 16/16.
+- KAT: new `sl128_v0.2.txt` 9/9 (Rust and independent Python); Rust lab tests 17/17.
 
 ### v0.1 archive results (do not carry over to v0.2)
 

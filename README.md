@@ -2,8 +2,8 @@
 
 > **Türkçe** | [English](README.en.md)
 
-> **Sürüm:** Sable Lab vB-0.5 Beta (Courage) — bağımsız araştırma deposu.
-> [Sürüm notları](release-notes/RELEASE_NOTES_vB-0.5-beta.md). Ana Sable projesi:
+> **Sürüm:** Sable Lab vB-0.6 Beta (Bloo) — bağımsız araştırma deposu.
+> [Sürüm notları](release-notes/RELEASE_NOTES_vB-0.6-beta.md). Ana Sable projesi:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **ÜRETİM DIŞI — ARAŞTIRMA / EĞİTİM / DENEY.**
@@ -84,7 +84,7 @@ kurulum `analysis/README.md` dosyasındadır.
 ```powershell
 cd sl128
 
-cargo test --offline                    # 16 Rust testi (planlı çözme regresyonları dahil)
+cargo test --offline                    # 17 Rust testi (planlı çözme regresyonları ve tur sınırı dahil)
 cargo run --release --offline -- kat    # KAT vektörlerini yazdır
 cargo run --release --offline -- avalanche
 cargo run --release --offline -- survey  # çok örnekli çığ + bit etki matrisi
@@ -128,7 +128,7 @@ v0.2'ye taşınmaz.
 - İntegral: sabit olmayan dengeli kelimeler yalnız 1–4 turda; 5–10 turda yok.
 - RX (1–3 tur) ve ilgili-anahtar dönme (1–2 tur) taramaları: sinyal yok.
 - `key_mix_pass` tersinirlik 2000/2000; **68/68 RC benzersiz, sıfır yok, RC(4)≠RC(39)**.
-- KAT: yeni `sl128_v0.2.txt` 9/9 (Rust ve bağımsız Python); Rust lab testleri 16/16.
+- KAT: yeni `sl128_v0.2.txt` 9/9 (Rust ve bağımsız Python); Rust lab testleri 17/17.
 
 ### v0.1 arşiv sonuçları (v0.2'ye taşınmaz)
 

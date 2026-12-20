@@ -387,3 +387,10 @@ fn reduced_decrypt_with_schedule_matches_one_shot() {
         }
     }
 }
+
+#[test]
+#[should_panic(expected = "rounds en fazla ROUNDS olabilir")]
+fn reduced_decrypt_rejects_more_than_rounds() {
+    let schedule = expand_key(&[0u32; 8]);
+    let _ = decrypt_block_reduced_with_schedule([0u32; 4], &schedule, ROUNDS + 1);
+}
