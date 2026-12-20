@@ -2,8 +2,8 @@
 
 > **Türkçe** | [English](README.en.md)
 
-> **Sürüm:** Sable Lab vB-0.1 Beta (Mordecai) — bağımsız araştırma deposu.
-> [Sürüm notları](RELEASE_NOTES_vB-0.1-beta.md). Ana Sable projesi:
+> **Sürüm:** Sable Lab vB-0.2 Beta (Rigby) — bağımsız araştırma deposu.
+> [Sürüm notları](RELEASE_NOTES_vB-0.2-beta.md). Ana Sable projesi:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **ÜRETİM DIŞI — ARAŞTIRMA / EĞİTİM / DENEY.**
@@ -66,6 +66,7 @@ aşamasında; hiçbir güvenlik güvencesi yok. v0.1 ölçümleri tarihsel kayı
 │   ├── src/analysis.rs             çığ, tur, bit etki matrisi, anahtar programı ölçümleri
 │   ├── src/main.rs                 `kat`, `avalanche`, `survey`, `rounds`, `selftest`
 │   ├── examples/integral_probe.rs  ampirik integral/denge taraması
+│   ├── examples/throughput.rs      blok throughput smoke örneği
 │   └── tests/sl128.rs              KAT, tersinirlik, çığ, etki matrisi testleri
 ├── analysis/                       Python deneyleri (f_probe, verify_trail, rx_empirical,
 │                                   linear_probe, key_schedule_probe, cascada_*)
@@ -89,6 +90,7 @@ cargo run --release --offline -- avalanche
 cargo run --release --offline -- survey  # çok örnekli çığ + bit etki matrisi
 cargo run --release --offline --example integral_probe  # integral/denge taraması
 cargo run --release --offline --example trail_verify    # v0.1 3-tur adayı (tarihsel)
+cargo run --release --offline --example throughput -- 1000000  # blok throughput (anahtar programı dahil)
 cargo run --release --offline -- rounds
 cargo run --release --offline -- selftest
 

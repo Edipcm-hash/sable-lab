@@ -2,8 +2,8 @@
 
 > [Türkçe](README.md) | **English**
 
-> **Version:** Sable Lab vB-0.1 Beta (Mordecai) — independent research repository.
-> [Release notes](RELEASE_NOTES_vB-0.1-beta.en.md). Sable main project:
+> **Version:** Sable Lab vB-0.2 Beta (Rigby) — independent research repository.
+> [Release notes](RELEASE_NOTES_vB-0.2-beta.en.md). Sable main project:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **NOT FOR PRODUCTION — RESEARCH / EDUCATION / EXPERIMENT.**
@@ -68,6 +68,7 @@ v0.1 measurements are a historical record.
 │   ├── src/analysis.rs             avalanche, round, bit influence matrix, key schedule measurements
 │   ├── src/main.rs                 `kat`, `avalanche`, `survey`, `rounds`, `selftest`
 │   ├── examples/integral_probe.rs  empirical integral/balance scan
+│   ├── examples/throughput.rs      block throughput smoke example
 │   └── tests/sl128.rs              KAT, invertibility, avalanche, influence-matrix tests
 ├── analysis/                       Python experiments (f_probe, verify_trail, rx_empirical,
 │                                   linear_probe, key_schedule_probe, cascada_*)
@@ -91,6 +92,7 @@ cargo run --release --offline -- avalanche
 cargo run --release --offline -- survey  # multi-sample avalanche + bit influence matrix
 cargo run --release --offline --example integral_probe  # integral/balance scan
 cargo run --release --offline --example trail_verify    # v0.1 3-round candidate (historical)
+cargo run --release --offline --example throughput -- 1000000  # block throughput (includes key schedule)
 cargo run --release --offline -- rounds
 cargo run --release --offline -- selftest
 
