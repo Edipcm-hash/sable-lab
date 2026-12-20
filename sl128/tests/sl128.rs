@@ -394,3 +394,29 @@ fn reduced_decrypt_rejects_more_than_rounds() {
     let schedule = expand_key(&[0u32; 8]);
     let _ = decrypt_block_reduced_with_schedule([0u32; 4], &schedule, ROUNDS + 1);
 }
+
+#[test]
+fn byte_codecs_roundtrip_and_use_little_endian_words() {
+    let block_bytes: [u8; BLOCK_BYTES] = [
+        0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee,
+        0xff,
+    ];
+    let block = block_from_bytes(&block_bytes);
+    assert_eq!(block, [0x3322_1100, 0x7766_5544, 0xbbaa_9988, 0xffeeddcc]);
+    assert_eq!(block_to_bytes(&block), block_bytes);
+
+    let mut key_bytes = [0u8; KEY_BYTES];
+    for (i, byte) in key_bytes.iter_mut().enumerate() {
+        *byte = (i as u8).wrapping_mul(7).wrapping_add(3);
+    }
+    let key = key_from_bytes(&key_bytes);
+    assert_eq!(
+        key[0],
+        u32::from_le_bytes(key_bytes[0..4].try_into().unwrap())
+    );
+    assert_eq!(
+        key[7],
+        u32::from_le_bytes(key_bytes[28..32].try_into().unwrap())
+    );
+    assert_eq!(key_to_bytes(&key), key_bytes);
+}
