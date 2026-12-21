@@ -2,8 +2,8 @@
 
 > **Türkçe** | [English](README.en.md)
 
-> **Sürüm:** Sable Lab vB-0.8 Beta (Edd) — bağımsız araştırma deposu.
-> [Sürüm notları](release-notes/RELEASE_NOTES_vB-0.8-beta.md). Ana Sable projesi:
+> **Sürüm:** Sable Lab vB-0.9 Beta (Johnny Bravo) — bağımsız araştırma deposu.
+> [Sürüm notları](release-notes/RELEASE_NOTES_vB-0.9-beta.md). Ana Sable projesi:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **ÜRETİM DIŞI — ARAŞTIRMA / EĞİTİM / DENEY.**
