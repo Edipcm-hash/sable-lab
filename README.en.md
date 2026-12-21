@@ -2,8 +2,8 @@
 
 > [Türkçe](README.md) | **English**
 
-> **Version:** Sable Lab vB-0.9 Beta (Johnny Bravo) — independent research repository.
-> [Release notes](release-notes/RELEASE_NOTES_vB-0.9-beta.en.md). Sable main project:
+> **Version:** Sable Lab v1.0 Stable Untested — independent research repository.
+> [Release notes](release-notes/RELEASE_NOTES_v1.0.en.md). Sable main project:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
 > **NOT FOR PRODUCTION — RESEARCH / EDUCATION / EXPERIMENT.**
