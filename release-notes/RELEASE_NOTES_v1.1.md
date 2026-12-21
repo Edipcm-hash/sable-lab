@@ -1,4 +1,4 @@
-# Sable Lab v1.1 Stable Untested — sürüm notları
+# Sable Lab v1.1 Stable Untested (Blossom) — sürüm notları
 
 > **Türkçe** | [English](RELEASE_NOTES_v1.1.en.md)
 
@@ -6,10 +6,13 @@
 **Etiket:** `v1.1.0`
 **Durum:** **Stable Untested — deneysel araştırma, üretim dışı; güvenlik iddiası yok.**
 
-Sable Lab'ın v1.1 sürümü. Sable v1.1 Stable Untested ile aynı gün ve aynı `v1.1.0`
+Sable Lab'ın v1.1 sürümü. Sable v1.1 Stable Untested (Blossom) ile aynı gün ve aynı `v1.1.0`
 etiketiyle yayınlanır. Yeni özellik, API veya test değişikliği yoktur; SL-128 v0.2
 tasarımı, KAT vektörleri ve `sl128` crate sürümü (0.2.2) değişmez. Test sayısı **19**
 (7 kütüphane + 12 entegrasyon), Python referansı 9/9.
+
+**Takma ad:** Blossom (The Powerpuff Girls) — hayran seçimi; Cartoon Network/Warner
+Bros. Discovery ile ortaklık/onay ima edilmez.
 
 ## Kapsam ve sınırlar
 

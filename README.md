@@ -2,7 +2,7 @@
 
 > **Türkçe** | [English](README.en.md)
 
-> **Sürüm:** Sable Lab v1.1 Stable Untested — bağımsız araştırma deposu.
+> **Sürüm:** Sable Lab v1.1 Stable Untested (Blossom) — bağımsız araştırma deposu.
 > [Sürüm notları](release-notes/RELEASE_NOTES_v1.1.md). Ana Sable projesi:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 

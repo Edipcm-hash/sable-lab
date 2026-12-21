@@ -1,4 +1,4 @@
-# Sable Lab v1.1 Stable Untested — release notes
+# Sable Lab v1.1 Stable Untested (Blossom) — release notes
 
 > [Türkçe](RELEASE_NOTES_v1.1.md) | **English**
 
@@ -7,9 +7,12 @@
 **Status:** **Stable Untested — experimental research, not production; no security claim.**
 
 The v1.1 release of Sable Lab. It ships on the same day and with the same `v1.1.0` tag
-as Sable v1.1 Stable Untested. There is no new feature, API or test change; the SL-128
+as Sable v1.1 Stable Untested (Blossom). There is no new feature, API or test change; the SL-128
 v0.2 design, KAT vectors and `sl128` crate version (0.2.2) are unchanged. Test count
 **19** (7 library + 12 integration), Python reference 9/9.
+
+**Nickname:** Blossom (The Powerpuff Girls) — fan-chosen; no affiliation with or
+endorsement by Cartoon Network or Warner Bros. Discovery is implied.
 
 ## Scope and limits
 

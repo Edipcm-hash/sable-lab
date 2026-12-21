@@ -2,7 +2,7 @@
 
 > [Türkçe](README.md) | **English**
 
-> **Version:** Sable Lab v1.1 Stable Untested — independent research repository.
+> **Version:** Sable Lab v1.1 Stable Untested (Blossom) — independent research repository.
 > [Release notes](release-notes/RELEASE_NOTES_v1.1.en.md). Sable main project:
 > [Edipcm-hash/sable](https://github.com/Edipcm-hash/sable).
 
